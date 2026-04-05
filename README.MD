@@ -98,21 +98,21 @@ Open output/index.html in your browser.
 
 ## Engineering Dev Log (Why it looks like this)
 
-### v1.0: Built basic torque curves.
+- v1.0: Built basic torque curves.
 
 ### v2.0: Added kinematic track simulator.
 
-## BUG: Car took 70 seconds for 2km.
+- BUG: Car took 70 seconds for 2km.
 
 ## FIX: Realized the car was simulating in 6th gear at 60 km/h. Added a 6-speed automatic downshift logic.
 
-### v3.0: Added energy tracking.
+- v3.0: Added energy tracking.
 
 ## BUG: Toyota and Cadillac chose the exact same strategy.
 
 ## FIX: Realized the code optimized for pure time, not energy density. Added the 1.35 MJ hard constraint.
 
-### v4.0: Upgraded from "pick 2 zones" logic to continuous spline curve interpolation.
+- v4.0: Upgraded from "pick 2 zones" logic to continuous spline curve interpolation.
 
 
 # Built by Alexandru Budau
