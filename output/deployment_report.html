@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LMDH Hybrid Strategy Report | A. Budau</title>
+    <style>
+        :root {
+            --bg-color: #0b0f19;
+            --card-bg: rgba(30, 41, 59, 0.5);
+            --toyota-color: #22c55e;
+            --cadillac-color: #3b82f6;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --danger: #ef4444;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', system-ui, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: var(--bg-color); }
+        ::-webkit-scrollbar-thumb { background: #334155; border-radius: 4px; }
+
+        /* Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        /* Header */
+        header {
+            text-align: center;
+            margin-bottom: 60px;
+            opacity: 0;
+            transform: translateY(-20px);
+            transition: all 0.8s ease-out;
+        }
+        header.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        h1 {
+            font-size: 2.5rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            background: linear-gradient(90deg, var(--toyota-color), var(--cadillac-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 10px;
+        }
+        p.subtitle {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            letter-spacing: 1px;
+        }
+
+        /* Sections */
+        section {
+            margin-bottom: 80px;
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.8s ease-out;
+        }
+        section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        h2 {
+            font-size: 1.5rem;
+            border-left: 4px solid var(--text-muted);
+            padding-left: 15px;
+            margin-bottom: 30px;
+            color: var(--text-main);
+        }
+
+        /* Cards */
+        .card {
+            background: var(--card-bg);
+            border: 1px solid #334155;
+            border-radius: 12px;
+            padding: 30px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.5);
+        }
+
+        /* Images */
+        .img-container {
+            width: 100%;
+            border-radius: 8px;
+            overflow: hidden;
+            border: 1px solid #334155;
+            margin-top: 20px;
+            position: relative;
+        }
+        .img-container img {
+            width: 100%;
+            height: auto;
+            display: block;
+            transition: transform 0.5s ease;
+        }
+        .img-container:hover img {
+            transform: scale(1.02);
+        }
+        .caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(11, 15, 25, 0.8);
+            padding: 10px;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            text-align: center;
+        }
+
+        /* Data Tables */
+        .data-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-top: 30px;
+        }
+        @media (max-width: 768px) {
+            .data-grid { grid-template-columns: 1fr; }
+        }
+
+        .data-card {
+            background: rgba(15, 23, 42, 0.6);
+            border-radius: 8px;
+            padding: 20px;
+            border-top: 3px solid var(--text-muted);
+        }
+        .data-card.toyota { border-color: var(--toyota-color); }
+        .data-card.cadillac { border-color: var(--cadillac-color); }
+
+        h3 {
+            font-size: 1.1rem;
+            margin-bottom: 15px;
+            display: flex;
+            justify-content: space-between;
+        }
+        .badge {
+            font-size: 0.8rem;
+            padding: 4px 8px;
+            border-radius: 4px;
+            background: rgba(255,255,255,0.1);
+            color: var(--text-muted);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+        th, td {
+            text-align: left;
+            padding: 10px;
+            border-bottom: 1px solid #1e293b;
+            font-size: 0.9rem;
+        }
+        th { color: var(--text-muted); font-weight: 500; }
+        td { color: var(--text-main); font-family: 'Courier New', monospace; }
+
+        .highlight { font-weight: bold; }
+        .t-color { color: var(--toyota-color); }
+        .c-color { color: var(--cadillac-color); }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            border-top: 1px solid #334155;
+            padding-top: 30px;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+        .tech-stack {
+            margin-top: 10px;
+            font-family: 'Courier New', monospace;
+            color: #475569;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header id="header">
+            <h1>LMDH Powertrain Strategy</h1>
+            <p class="subtitle">Hybrid Deployment Optimization &bull; Spa-Francorchamps</p>
+        </header>
+
+        <!-- SECTION 1: THE PROBLEM -->
+        <section id="problem">
+            <h2>The Physics Constraint: Torque Fill vs. Efficiency</h2>
+            <div class="card">
+                <p>In LMDh racing, engineers are constrained by a strict 1.35 MJ energy budget per lap. How this energy is deployed dictates the pace of the car. However, the Internal Combustion Engine (ICE) fundamentally changes the strategy:</p>
+                <br>
+                <ul style="list-style: none; padding-left: 10px;">
+                    <li style="margin-bottom: 10px;"><span style="color: var(--toyota-color); font-weight: bold;">TOYOTA GR010 (V6 Twin-Turbo):</span> Suffers from severe turbo lag below 3500 RPM. The hybrid motor <em>must</em> be used at low speeds to fill the torque hole, even if it is energy-inefficient.</li>
+                    <li><span style="color: var(--cadillac-color); font-weight: bold;">CADILLAC V-SERIES.R (V8 NA):</span> Naturally aspirated engine breathes instantly at low RPM. It does not require hybrid assistance to accelerate out of slow corners, allowing it to save energy for high-speed deployment.</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- SECTION 2: THE DNA -->
+        <section id="dna">
+            <h2>Engine DNA: Torque Curves</h2>
+            <div class="card">
+                <p>The shaded green area represents the electric torque fill. Notice the massive gap below 3000 RPM on the Toyota, contrasted with the immediate response of the Cadillac.</p>
+                <div class="img-container">
+                    <img src="engine_dna.png" alt="Engine Torque Curves">
+                    <div class="caption">ICE vs. ICE + Electric Combined Torque</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 3: THE RESULT -->
+        <section id="result">
+            <h2>Optimal Deployment Map</h2>
+            <div class="card">
+                <p>The algorithm calculated "Seconds Gained per Megajoule Spent" (Efficiency) for each zone, then scaled the deployment curves to perfectly exhaust the 1.35 MJ budget.</p>
+                <div class="img-container">
+                    <img src="deployment_strategy.png" alt="Deployment Strategy Chart">
+                    <div class="caption">Continuous Hybrid Output (%) constrained to 1.35 MJ</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 4: THE DATA -->
+        <section id="data">
+            <h2>Zone-by-Zone Telemetry Breakdown</h2>
+            <div class="data-grid">
+                
+                <!-- Toyota Data -->
+                <div class="data-card toyota">
+                    <h3>Toyota GR010 <span class="badge">FRONT-LOADED</span></h3>
+                    <table>
+                        <tr>
+                            <th>Zone</th>
+                            <th>Deploy %</th>
+                            <th>Efficiency</th>
+                        </tr>
+                        <tr>
+                            <td>1. LaSource (Slow)</td>
+                            <td class="highlight t-color">49.3%</td>
+                            <td>2.61 s/MJ</td>
+                        </tr>
+                        <tr>
+                            <td>2. LesCombes (Mid)</td>
+                            <td class="t-color">30.8%</td>
+                            <td>1.63 s/MJ</td>
+                        </tr>
+                        <tr>
+                            <td>3. Blanchimont (Fast)</td>
+                            <td style="color: #64748b;">9.3%</td>
+                            <td style="color: #64748b;">0.49 s/MJ</td>
+                        </tr>
+                        <tr>
+                            <td>4. Bus Stop (Slow)</td>
+                            <td class="t-color">14.7%</td>
+                            <td>0.78 s/MJ</td>
+                        </tr>
+                        <tr style="border-top: 2px solid var(--toyota-color);">
+                            <td><strong>Total Energy</strong></td>
+                            <td colspan="2"><strong>1.350 MJ</strong></td>
+                        </tr>
+                    </table>
+                </div>
+
+                <!-- Cadillac Data -->
+                <div class="data-card cadillac">
+                    <h3>Cadillac V-Series.R <span class="badge">EFFICIENT</span></h3>
+                    <table>
+                        <tr>
+                            <th>Zone</th>
+                            <th>Deploy %</th>
+                            <th>Efficiency</th>
+                        </tr>
+                        <tr>
+                            <td>1. LaSource (Slow)</td>
+                            <td class="c-color">31.4%</td>
+                            <td>0.92 s/MJ</td>
+                        </tr>
+                        <tr>
+                            <td>2. LesCombes (Mid)</td>
+                            <td class="highlight c-color">34.7%</td>
+                            <td>1.01 s/MJ</td>
+                        </tr>
+                        <tr>
+                            <td>3. Blanchimont (Fast)</td>
+                            <td style="color: #64748b;">11.0%</td>
+                            <td style="color: #64748b;">0.32 s/MJ</td>
+                        </tr>
+                        <tr>
+                            <td>4. Bus Stop (Slow)</td>
+                            <td class="c-color">32.8%</td>
+                            <td>0.96 s/MJ</td>
+                        </tr>
+                        <tr style="border-top: 2px solid var(--cadillac-color);">
+                            <td><strong>Total Energy</strong></td>
+                            <td colspan="2"><strong>1.350 MJ</strong></td>
+                        </tr>
+                    </table>
+                </div>
+
+            </div>
+        </section>
+
+        <footer>
+            <p>Generated by Alexandru Budau &bull; The MacGyver Race Engineering Toolkit</p>
+            <div class="tech-stack">
+                Python (NumPy, SciPy, Pandas, Matplotlib) &bull; Physics: Kinematic Powertrain Simulation
+            </div>
+        </footer>
+    </div>
+
+    <!-- SMOOTH SCROLL ANIMATIONS -->
+    <script>
+        // Intersection Observer to trigger CSS animations when scrolling into view
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, {
+            threshold: 0.1 // Trigger when 10% of the element is visible
+        });
+
+        // Observe Header, Sections
+        const elements = document.querySelectorAll('header, section');
+        elements.forEach(el => observer.observe(el));
+    </script>
+</body>
+</html>

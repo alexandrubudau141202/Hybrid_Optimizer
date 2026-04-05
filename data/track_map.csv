@@ -1,0 +1,5 @@
+Zone,Start_Speed_kmh,End_Speed_kmh,Distance_m
+1_LaSource_to_Kemmel,60,310,2200
+2_LesCombes_to_Pouhon,160,280,1000
+3_Blanchimont_Straight,290,330,800
+4_BusStop_to_SF_Line,80,290,700
